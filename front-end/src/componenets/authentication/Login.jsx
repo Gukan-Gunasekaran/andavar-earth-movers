@@ -1,13 +1,14 @@
 import axios from "axios";
 import {useNavigate} from "react-router-dom"; 
+import API from './services/api';
 
 function Login() {
   const navigate=useNavigate();
   const handleSubmit = async (e) => {
     e.preventDefault();
     const formData =new URLSearchParams(new FormData(e.target));
-    await axios
-      .post("http://localhost:8080/login", formData, {
+    await API
+      .post("/login", formData, {
         withCredentials: true,
         headers: {
           "Content-Type": "application/x-www-form-urlencoded",
