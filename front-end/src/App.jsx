@@ -25,8 +25,8 @@ function App() {
       <Route path='/dashboard' element={<Dashboard/>}/>
       <Route path='/booking' element={<Booking/>}/>
       <Route path="dashboard/edit" element={<Edit/>}/>
-      <Route path="/modify" element={<Modify/>}/>
-      <Route path="/settings" element={<Settings/>}/>
+      <Route path="dashboard/modify" element={<Modify/>}/>
+      <Route path="dashboard/settings" element={<Settings/>}/>
       <Route path="/login" element={<Login/>}/>
     </Routes>
     </BrowserRouter>
