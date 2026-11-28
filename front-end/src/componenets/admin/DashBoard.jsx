@@ -6,7 +6,7 @@ import Orders from "./Orders";
 import DashBoardNav from "./OrdersNav";
 import DashBoardSlide from "./DashBoardSlide";
 import Modify from "./Modify";
-import Settings from "./settings";
+import Settings from "./Settings";
 
 function DashBoard() {
   const [sVal, setSval] = useState("");

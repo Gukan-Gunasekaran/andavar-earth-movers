@@ -6,7 +6,7 @@ import Booking from './componenets/Booking';
 import "./App.css";
 import ScrollTop from './componenets/ScrollTop';
 import Modify from './componenets/admin/Modify';
-import Settings from './componenets/admin/settings';
+import Settings from './componenets/admin/Settings';
 import Edit from './componenets/Edit';
 
 import Dashboard from './componenets/admin/DashBoard';
@@ -25,8 +25,6 @@ function App() {
       <Route path='/dashboard' element={<Dashboard/>}/>
       <Route path='/booking' element={<Booking/>}/>
       <Route path="dashboard/edit" element={<Edit/>}/>
-      <Route path="dashboard/modify" element={<Modify/>}/>
-      <Route path="dashboard/settings" element={<Settings/>}/>
       <Route path="/login" element={<Login/>}/>
     </Routes>
     </BrowserRouter>
