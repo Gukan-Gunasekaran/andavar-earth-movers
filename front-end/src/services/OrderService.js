@@ -1,17 +1,22 @@
 import axios from "axios";
+import API from "./api";
 
- const BASE_URL = "https://andavar-earth-movers.onrender.com";
 
- export const getOrders=(currentPage,colum,sVal)=>{
-    return axios.get(`${BASE_URL}/order/get`,{
-      params:{
-         pNo:currentPage-1,
-         col:colum,
-         sVal:sVal
-      }
-    });
- };
 
- export const deleteOrder=(d_id)=>{
-    return axios.delete(`${BASE_URL}/delete/${d_id}`);
- };
+export const getOrders = (currentPage, colum, sVal) => {
+  return API.get("/order/get", {
+    params: {
+      pNo: currentPage - 1,
+      col: colum,
+      sVal: sVal,
+    },
+  });
+};
+
+export const deleteOrder = (d_id) => {
+  return API.delete(`admin/order/delete/${d_id}`);
+};
+
+export const editOrder = (orderId, data) => {
+  return API.patch(`admin/order/edit/${orderId}`, data);
+};

@@ -1,26 +1,29 @@
 import axios from "axios";
-function Edit({ order }) {
+
+import { editOrder } from "../services/OrderService";
+
+function Edit({ order, onBack }) {
   const orderId = order.orderId;
-  const baseUrl="https://andavar-earth-movers.onrender.com"
   const handleSubmit = async (e) => {
     e.preventDefault();
     const formData = new FormData(e.target);
     const data = Object.fromEntries(formData.entries());
-    await axios
-      .patch(`${baseUrl}/order/edit/${orderId}`, data)
+    await editOrder(orderId, data)
       .then(() => {
-        console.log(data);
         alert("Edited sucessfully");
+        onBack();
       })
       .catch((e) => console.error(e));
   };
 
   return (
     <>
-      <div className="d-flex flex-column flex-sm-row justify-content-center align-items-center mt-5 max-vh-100 ">
+      <div className="d-flex flex-column flex-sm-row justify-content-center align-items-center mt-5">
         <form className="col-md-6 col-lg-5" onSubmit={handleSubmit}>
           <div className="card shadow">
-            <center><h1 className="card-header bg-warning"> EDIT</h1></center>
+            <center>
+              <h1 className="card-header bg-warning"> EDIT</h1>
+            </center>
             <div className="card-body bg-dark text-light">
               <div className="d-flex flex-column flex-sm-row mb-2 gap-2">
                 <label htmlFor="name">Name</label>
@@ -32,7 +35,7 @@ function Edit({ order }) {
                   placeholder={order.custName}
                 />
               </div>
-              <div className="d-flex flex-column flex-sm-row mb-2 gap-2 " >
+              <div className="d-flex flex-column flex-sm-row mb-2 gap-2 ">
                 <label htmlFor="phone">Phone</label>
                 <input
                   className="form-control"
@@ -95,17 +98,13 @@ function Edit({ order }) {
                   <option value="Trichy">Trichy</option>
                   <option value="Thanjavur">Thanjavur</option>
                 </select>
-              
               </div>
-             
+
               <div className="d-flex mt-auto justify-content-end mt-auto">
                 <button type="clear" className="btn btn-dark rounded">
                   cancel
                 </button>
-                <button
-                  type="submit"
-                  className="btn btn-dark rounded"
-                >
+                <button type="submit" className="btn btn-dark rounded">
                   save
                 </button>
               </div>

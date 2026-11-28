@@ -1,15 +1,16 @@
 import { useState } from 'react';
 import Header from './componenets/Header';
 import {Router,Routes,Route, BrowserRouter} from 'react-router-dom';
-import Navbar from './componenets/Navbar';
-import Body from './componenets/Body';
-import Admin from './componenets/Admin';
+import Home from './componenets/Home';
 import Booking from './componenets/Booking';
-import Footer from './componenets/Footer';
 import "./App.css";
 import ScrollTop from './componenets/ScrollTop';
-import Dashboard from './componenets/DashBoard'
+import Modify from './componenets/admin/Modify';
 import Edit from './componenets/Edit';
+
+import Dashboard from './componenets/admin/DashBoard';
+
+import Login from './componenets/authentication/Login';
 
 function App() {
 
@@ -19,11 +20,12 @@ function App() {
     <ScrollTop/>
     <Header/>
     <Routes>
-      <Route path='/' element={<><Navbar/> <Body/> <Footer/></>}/>
-      <Route path='/admin' element={<Admin/>}/>
+      <Route path='/' element={<Home/>}/>
       <Route path='/dashboard' element={<Dashboard/>}/>
       <Route path='/booking' element={<Booking/>}/>
       <Route path="dashboard/edit" element={<Edit/>}/>
+      <Route path="/modify" element={<Modify/>}/>
+      <Route path="/login" element={<Login/>}/>
     </Routes>
     </BrowserRouter>
    

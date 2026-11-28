@@ -15,10 +15,14 @@ function Footer(){
     <div className="container">
         <div className="row g-5">
            
-            <div className="col-lg-4 col-md-6 footer-blue">
-                <h5 className="mb-4 text-primary p-2 title-hover">About Us</h5>
-                <p className="mb-4">We are dedicated to providing innovative solutions that help businesses grow and succeed
+            <div className="col-lg-4 col-md-6">
+                <div className="footer-blue">
+                    <h5 className="mb-4 text-primary p-2 title-hover">About Us</h5>
+                </div>
+                <div className="footer-blue">
+                    <p className="mb-4">We are dedicated to providing innovative solutions that help businesses grow and succeed
                     in the digital age.</p>
+                </div>
                 <div className="social-links">
                     <a href="#" className="social-icon bg-primary"><i className="fab fa-facebook-f"></i></a>
                     <a href="#" className="social-icon bg-info"><i className="fab fa-twitter"></i></a>

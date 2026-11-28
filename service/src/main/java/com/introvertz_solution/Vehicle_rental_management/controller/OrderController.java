@@ -10,7 +10,7 @@ import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/order")
-@CrossOrigin(origins = {"https://andavar-earth-movers.vercel.app"})
+@CrossOrigin(origins ={"http://localhost:5173","https://andavar-earth-movers.vercel.app"})
 public class OrderController {
     @Autowired
     OrderService orderService;
@@ -25,12 +25,12 @@ public class OrderController {
         return orderService.getOrders(pNo,col,sVal);
     }
 
-    @PatchMapping("/edit/{orderId}")
+    @PatchMapping("admin/edit/{orderId}")
     public ResponseEntity<Orders> editOrder(@PathVariable Long orderId,@RequestBody Orders editOrder){
         return ResponseEntity.ok(orderService.updateOrder(orderId,editOrder));
     }
 
-    @DeleteMapping("/delete/{d_id}")
+    @DeleteMapping("admin/delete/{d_id}")
     public ResponseEntity<?> removeOrder(@PathVariable Long d_id){
         boolean deleted=orderService.deleteOrder(d_id);
         if(deleted){
