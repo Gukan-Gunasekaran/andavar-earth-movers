@@ -1,6 +1,6 @@
 import axios from "axios";
 import {useNavigate} from "react-router-dom"; 
-import API from '../services/api';
+import API from '../../services/api';
 
 function Login() {
   const navigate=useNavigate();
