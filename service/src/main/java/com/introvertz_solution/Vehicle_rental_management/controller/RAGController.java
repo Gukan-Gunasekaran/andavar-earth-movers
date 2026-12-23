@@ -9,7 +9,7 @@ import java.util.Map;
 
 @RestController
 @RequestMapping("/rag")
-@CrossOrigin(origins = "http://localhost:5173")
+@CrossOrigin(origins ={"http://localhost:5173","https://andavar-earth-movers.vercel.app"})
 public class RAGController {
 
     @Autowired
