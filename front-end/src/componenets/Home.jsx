@@ -6,11 +6,14 @@ import bolero from "../assets/Bolero.jpg";
 import ertiga from "../assets/Ertiga.jpg";
 import Navbar from "./Navbar";
 import Footer from "./Footer";
+import { TailSpin } from "react-loader-spinner";
+
+import { useAuth } from "../context/AuthContex";
 
 function Body() {
-  const content=` ,we are serving Transportation , Travelling , Building demolition Services for
-              Agro,Construction and vacation uses with cost effectiveness
-              eventually qualitywise no compromise.`;
+  const { user, loading, isAdmin } = useAuth();
+
+  const content=``;
   const Imgs = [
     {
       title: "MASSEY FERGUSSON",
@@ -40,15 +43,15 @@ function Body() {
       <div className="bg-dark">
         <div className="d-flex flex-column  flex-md-row pt-4 justify-content-start align-items-center gap-4 mb-4">
           <img
-            src={naveen}
+            src={jcb}
             alt="founder"
             className="img-fluid rounded card-hover mx-3 mt-4"
             style={{ maxWidth: "200px", height: "auto" }}
           />
           <div className="px-3 card-dark rounded card-hover mt-auto">
             <p className="fs-4 text-light">
-              Hello everyone i'm
-              <span className="text-primary"> Naveen Gnanasekaran</span> <br />
+              
+              <span className="text-primary"> </span> <br />
              {content}
             </p>
           </div>
@@ -96,6 +99,10 @@ function Body() {
           </div>
           <hr className="text-secondary text-center" />
         </div>
+        <div className="text-light">
+          <h1><span className="text-primary">DIGG</span><span className="text-warning">n</span><span className="text-danger">Burry</span></h1>
+        </div>
+        
       </div>
       <Footer/>
     </>

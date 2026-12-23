@@ -11,9 +11,10 @@ public class Orders {
     @GeneratedValue(strategy=GenerationType.IDENTITY)
     @Column(name = "o_id")
     private Long orderId;
-    @Column(name="c_name")
-    private String custName;
+    @Column(name="customer")
+    private String customer;
     private String vehicle;
+    @Column(unique = true)
     private String phone;
     private String street;
     private String city;

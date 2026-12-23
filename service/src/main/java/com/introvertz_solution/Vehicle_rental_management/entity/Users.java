@@ -13,11 +13,13 @@ import lombok.Setter;
 public class Users {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    Long id;
+    private Long id;
     @Column(unique = true)
-    String username;
+    private String username;
     @Column(nullable = false)
-    String password;
+    private String password;
     @Column(columnDefinition = "USER")
-    String role;
+    private String role;
+    @Column(nullable = false)
+    private String name;
 }

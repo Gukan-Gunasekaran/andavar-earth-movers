@@ -6,7 +6,7 @@ function OrdersNav({setColumn,setSval,colum}) {
     setCurrentPage(1);
   };
   return (
-    <div className="d-flex flex-row flex-wrap justify-content-center gap-2 bg-dark p-2">
+    <div className="d-flex flex-row flex-wrap justify-content-end justify-content-sm-center gap-2 bg-dark p-2">
       <span>
         <select
           id="colum"
@@ -16,7 +16,7 @@ function OrdersNav({setColumn,setSval,colum}) {
           onChange={handleSelect}
         >
           <option hidden>Sort</option>
-          <option value="custName">name</option>
+          <option value="customer">name</option>
           <option value="vehicle">vehicle</option>
           <option value="phone">phone</option>
           <option value="city">city</option>

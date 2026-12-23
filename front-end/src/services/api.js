@@ -1,8 +1,20 @@
+
 import axios from "axios";
 
 const API = axios.create({
-    baseURL: import.meta.env.VITE_RENDER_URL,
-    withCredentials: true
+  baseURL: import.meta.env.VITE_RENDER_URL,
+});
+
+// Automatically attach JWT to requests
+API.interceptors.request.use((config) => {
+
+  const token = localStorage.getItem("token");
+
+  if (token) {
+    config.headers.Authorization = `Bearer ${token}`;
+  }
+
+  return config;
 });
 
 export default API;

@@ -1,4 +1,5 @@
 import axios from "axios";
+import { dbIndexing } from "../services/aiServices";
 
 import { editOrder } from "../services/OrderService";
 
@@ -13,7 +14,10 @@ function Edit({ order, onBack }) {
         alert("Edited sucessfully");
         onBack();
       })
-      .catch((e) => console.error(e));
+      .catch((e) => console.error(e))
+      .finally(()=>{
+        dbIndexing();
+      });
   };
 
   return (
@@ -31,8 +35,8 @@ function Edit({ order, onBack }) {
                   type="text"
                   className="form-control "
                   id="name"
-                  name="custName"
-                  placeholder={order.custName}
+                  name="customer"
+                  placeholder={order.customer}
                 />
               </div>
               <div className="d-flex flex-column flex-sm-row mb-2 gap-2 ">

@@ -7,6 +7,7 @@ import DashBoardNav from "./OrdersNav";
 import DashBoardSlide from "./DashBoardSlide";
 import Modify from "./Modify";
 import Settings from "./Settings";
+import DBQuery from "./DBQuery";
 
 function DashBoard() {
   const [sVal, setSval] = useState("");
@@ -20,7 +21,7 @@ function DashBoard() {
   return (
     <>
       <div className="d-flex flex-column min-vh-100">
-         <div className="bg-warning">
+         <div className=" bg-warning">
           <h1>{selectedOption}</h1>
          </div>
         <div className="d-flex flex-column flex-md-row flex-grow-1 w-100">
@@ -32,7 +33,10 @@ function DashBoard() {
                 (editOrder ? (
                   <Edit order={editOrder} onBack={handleBack} />
                 ) : (
-                  <Orders setEditOrder={setEditOrder} />
+                  <>
+                   <Orders setEditOrder={setEditOrder} />
+                  <DBQuery/>
+                  </>
                 ))}
 
               {selectedOption === "MODIFY" && <Modify />}

@@ -57,8 +57,8 @@ public class OrderService {
     public Orders updateOrder(Long orderId,Orders editOrder){
         Orders order= orderRepo.findById(orderId)
                 .orElseThrow(()->new RuntimeException("order not found"));
-        if(editOrder.getCustName()!=null && !editOrder.getCustName().isBlank()){
-            order.setCustName(editOrder.getCustName());
+        if(editOrder.getCustomer()!=null && !editOrder.getCustomer().isBlank()){
+            order.setCustomer(editOrder.getCustomer());
         }
         if(editOrder.getCity()!=null && !editOrder.getCity().isBlank()){
             order.setCity(editOrder.getCity());

@@ -14,9 +14,9 @@ export const getOrders = (currentPage, colum, sVal) => {
 };
 
 export const deleteOrder = (d_id) => {
-  return API.delete(`admin/order/delete/${d_id}`);
+  return API.delete(`/order/admin/delete/${d_id}`);
 };
 
 export const editOrder = (orderId, data) => {
-  return API.patch(`admin/order/edit/${orderId}`, data);
+  return API.patch(`/order/admin/edit/${orderId}`, data);
 };
